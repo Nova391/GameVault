@@ -1,0 +1,16 @@
+[
+    {
+        "name": "Minecraft",
+        "genre": "Sandbox / Survival",
+        "platform": "PC",
+        "rating": 9.5,
+        "completed": false
+    },
+    {
+        "name": "Fortnite",
+        "genre": "Battle Royale",
+        "platform": "PC",
+        "rating": 8.5,
+        "completed": false
+    }
+]
