@@ -1,34 +1,8 @@
 import difflib
-import json
-class Game:
-    def __init__(self, name, genre, platform, rating, completed):
-        self.name = name
-        self.genre = genre
-        self.platform = platform
-        self.rating = rating
-        self.completed = completed
-    def show_details(self):
-        print(self.name)
-        print("Genre: ", self.genre)
-        print("Platform: ", self.platform)
-        print("Rating: ", self.rating)
-        print("Completed: ", self.completed)
-    def to_dict(self):
-        return {"name" : self.name, "genre" : self.genre, "platform" : self.platform, "rating" : self.rating, "completed" : self.completed}
-    @classmethod
-    def from_dict(cls, data):
-        return cls(data["name"], data["genre"], data["platform"], data["rating"], data["completed"])
-    
-game_data = []
+from models.game import Game
+from services.storage import load_games, save_games
 
-with open("games.json", "r") as file:
-    data = json.load(file)
-
-games = []
-
-for game_data in data:
-    game = Game.from_dict(game_data)
-    games.append(game)
+games = load_games()
 
 def add_game():
     name = input("Game name: ")
@@ -39,15 +13,6 @@ def add_game():
 
     game = Game(name, genre, platform, rating, completed)
     games.append(game)
-
-def save_games():
-    game_data = []
-
-    for game in games:
-        game_data.append(game.to_dict())
-
-    with open("games.json", "w") as file:
-        json.dump(game_data, file, indent=4)
 
 while True:
     print("--- GameVault ---")
@@ -61,7 +26,7 @@ while True:
         choice = int(input("Choose an option: "))
         if choice == 1:
             add_game()
-            save_games()
+            save_games(games)
         elif choice == 2:
             for game in games:
                 game.show_details()
@@ -105,7 +70,7 @@ while True:
                     found = True
                     if confirm_delete == "yes":
                         games.remove(game)
-                        save_games()
+                        save_games(games)
                         print("Game deleted successfully.")
                     else:
                         print("Game deletion cancelled.")
@@ -127,25 +92,25 @@ while True:
                         new_genre = input("New genre: ")
                         game.genre = new_genre
                         print("Game updated successfully.")
-                        save_games()
+                        save_games(games)
                     elif details_edit == 2:
                         new_platform = input("New platform: ")
                         game.platform = new_platform
                         print("Game updated successfully.")
-                        save_games()
+                        save_games(games)
                     elif details_edit == 3:
                         try:
                             new_rating = float(input("New rating: "))
                             game.rating = new_rating
                             print("Game updated successfully.")
-                            save_games()
+                            save_games(games)
                         except ValueError:
                             print("Enter a valid number.")
                     elif details_edit == 4:
                         new_completed = input("Is the game completed? (yes/no):").lower() == "yes"
                         game.completed = new_completed
                         print("Game updated successfully.")
-                        save_games()
+                        save_games(games)
                     elif details_edit == 5:
                         print("Edit cancelled.")
                         break
