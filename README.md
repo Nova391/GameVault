@@ -78,37 +78,21 @@ python main.py
 
 ## Roadmap
 
-### Core
+Updated 13 December 2026.
 
-* [x] Add games
-* [x] View games
-* [x] Search games
-* [x] Delete games
-* [x] Edit games
-* [x] JSON persistence
+Learning-oriented command-line game library with basic add/view/search/edit/delete and JSON persistence. Improvements are planned; no active implementation assignment is verified.
 
-### Improvements
+### Now
 
-* [ ] Better menu navigation
-* [ ] More robust input validation
-* [ ] Case-insensitive searching
-* [ ] Game filtering
-* [ ] Sorting by rating
-* [ ] Game statistics
+1. [Harden menu navigation and case-insensitive search with fixture tests](https://github.com/Nova391/GameVault/issues/1) — Python maintainer. Definition of done and dependencies are in the issue.
 
-### Future
+### Next
 
-* [ ] Online game search
-* [ ] Game API integration
-* [ ] Automatic game information
-* [ ] Cleaner project architecture
-* [ ] Automated tests
+1. [Add collection filters, rating sort and summary statistics](https://github.com/Nova391/GameVault/issues/2) — Python maintainer. Start after the Now acceptance criteria are met; see the issue for dependencies.
 
-## Current Status
+### Later
 
-**GameVault is currently in active development.**
-
-The current version is a command-line application focused on learning Python fundamentals, object-oriented programming, file handling, JSON persistence, and Git/GitHub workflows.
+Online game search, external API integration and automatic metadata remain later ideas. Choose provider, data contract and failure behavior before implementation. Architectural cleanup should serve a demonstrated need.
 
 ## Author
 
